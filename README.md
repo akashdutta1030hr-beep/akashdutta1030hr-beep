@@ -13,28 +13,41 @@ Retrieval systems · LLM evaluation · production ML infrastructure
 
 ---
 
-I design and ship the layer of applied AI that survives production: **retrieval quality you can measure**, **eval harnesses with real statistics**, and **services that stay up when the model API fails**.
+I build the parts of an applied AI system that decide whether it works in production: retrieval whose quality is measured, evaluation that reports uncertainty, and services that stay up when the model API does not.
 
-Not prompt engineering slides — systems you can defend in a staff interview.
+## Selected projects
 
-### Focus
+| Project | What it is | Built with |
+|---|---|---|
+| [**lattice**](https://github.com/akashdutta1030hr-beep/lattice) | Hybrid retrieval, RAG and evaluation implemented from first principles: BM25, dense index, Reciprocal Rank Fusion, nDCG / MRR with bootstrap confidence intervals and paired tests | Python |
+| [**forge-gateway**](https://github.com/akashdutta1030hr-beep/forge-gateway) | OpenAI-compatible gateway that adds authentication, per-principal rate limits and a circuit breaker in front of any chat-completions upstream, using only the standard library | Go |
+| [**Fine-tuning**](https://github.com/akashdutta1030hr-beep/Fine-tuning) | Side-by-side comparison of LoRA, QLoRA, prefix tuning and prompt tuning on Qwen3-0.6B | PyTorch · PEFT |
+| [**Dyck_Task**](https://github.com/akashdutta1030hr-beep/Dyck_Task) | Synthetic Dyck-language dataset with step-by-step reasoning traces, plus a LoRA fine-tuning and inference pipeline for formal-language evaluation | Python · Unsloth |
 
-- Hybrid & lexical retrieval (BM25, dense, fusion, reranking)
-- RAG evaluation — nDCG, MRR, bootstrap intervals, paired tests
-- Parameter-efficient fine-tuning (LoRA, QLoRA, PEFT)
-- LLM edge infrastructure — auth, rate limits, circuit breakers, observability
+## Focus
 
-### How I work
+- **Retrieval** — lexical, dense and hybrid search; rank fusion and reranking
+- **Evaluation** — nDCG, MRR, Recall@k, bootstrap intervals, paired significance tests
+- **Fine-tuning** — parameter-efficient methods (LoRA, QLoRA, PEFT) and synthetic data design
+- **LLM infrastructure** — authentication, rate limiting, circuit breakers, observability
 
-- Measure **retrieval before generation**
-- Report **uncertainty**, not a single accuracy number
-- Prefer **small, readable code** over framework soup
-- **Production path first** — auth, load shedding, traces — then model tweaks
+## Decentralized AI
 
-### Stack
+I also work on Bittensor subnets, where models and agents compete on open benchmarks: language-model pretraining and LoRA fine-tuning, robotics policies, and coding agents. That work covers training pipelines, local evaluation before submission, and live monitoring dashboards.
 
-Python · Go · Java · JavaScript · PyTorch · NumPy · Docker · GitHub Actions · pytest · information retrieval · LLM ops
+## How I work
 
-### Contact
+- Measure retrieval before generation
+- Report uncertainty, not a single accuracy number
+- Prefer small, readable code over layers of frameworks
+- Build the production path first — authentication, load shedding, tracing — then tune the model
 
-akashdutta1030hr@gmail.com · [github.com/akashdutta1030hr-beep](https://github.com/akashdutta1030hr-beep)
+## Stack
+
+**Languages** Python · Go · JavaScript · Java
+**ML** PyTorch · Hugging Face PEFT · Unsloth · NumPy
+**Tooling** Docker · GitHub Actions · pytest
+
+## Contact
+
+[akashdutta1030hr@gmail.com](mailto:akashdutta1030hr@gmail.com)
